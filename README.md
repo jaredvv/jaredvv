@@ -1,28 +1,32 @@
 ### Hi, I'm Jared 👋
 
-**Network Development Engineer** working where networks meet code: hybrid AWS + campus fabric designs, streaming telemetry, and automation that turns network operations into software.
+**Network Development Engineer.** I build automation that makes networks quieter to operate and harder to break: fewer, better tickets; failures traced to their root cause; designs whose guarantees are tested on every commit, not just written down.
 
-- 🛰️ Hybrid cloud networking: AWS Transit Gateway, Direct Connect / VPN, Network Firewall, Route 53 Resolver, with Cisco SD-Access and VXLAN on-prem
-- 📈 Observability: gNMI streaming telemetry, SNMPv3, Prometheus, Grafana, and alerting that tells someone who owns the problem
-- 🧰 Automation: Python, AWS CDK / CloudFormation, serverless (Lambda, EventBridge, DynamoDB), CI/CD for infrastructure
-- 🎓 Cisco CCNP Core certified
+#### What the code here does
 
-I came to engineering after more than ten years running my own business (a ballroom dance studio), so I care about systems that are dependable, easy to understand, and easy to hand off.
+| Outcome | How | Project |
+|---|---|---|
+| **37 tickets → 5** on a replayed incident stream (86% fewer) | Hold timers absorb blips and flaps, alerts downstream of a failure fold into its ticket, maintenance windows suppress planned work and preview what they'll cover | [alarm-to-ticket](https://github.com/jaredvv/alarm-to-ticket) |
+| **7 alerts → 2 root causes** in one command | A failure model that understands redundancy: a dual-homed switch isn't down just because one uplink is | [blast-radius](https://github.com/jaredvv/blast-radius) |
+| **No path between VPCs or to on-prem skips the firewall**, proven by tests, not by a diagram | Transit Gateway route-table segmentation with centralized Network Firewall inspection, in CDK | [aws-cdk-hybrid-network](https://github.com/jaredvv/aws-cdk-hybrid-network) |
+| **Alerts proven to fire**: CI builds the network, breaks a link, and checks the alert arrives | gNMI streaming telemetry → gnmic → Prometheus → Grafana / Alertmanager on a containerlab spine-leaf | [gnmi-telemetry-lab](https://github.com/jaredvv/gnmi-telemetry-lab) |
+| **QoS mistakes that degrade voice caught before they ship**: 9 checks, CI-ready exit codes | Offline audit of IOS-XE configs, plus declarative compliance rules in YAML | [netops-toolkit](https://github.com/jaredvv/netops-toolkit) |
+
+The numbers come from lab topologies and synthetic alert streams in each repo, and each one can be reproduced with a single command. The alarm-to-ticket replay, the firewall routing guarantee, and the lab's alert check run in CI on every push.
+
+#### How I make sure it works
+
+- **Tests prove the design, not the resource count.** The firewall test checks routing, not just that a firewall exists.
+- **Mutation testing.** In two of the repos, a script plants deliberate bugs one at a time and fails CI if the tests miss any. 18/18 are caught in alarm-to-ticket, 16/16 in blast-radius.
+- **Replay before rollout.** Changes to alert handling are replayed against a recorded alert stream and compared with the old behaviour.
+- **Fail closed.** Topology snapshots that drop too many nodes are rejected, not trusted.
+
+They connect: the **lab** produces telemetry and alerts, **blast-radius** works out which failures explain them, **alarm-to-ticket** turns that into one owned ticket per problem, the **CDK network** is the cloud half of a hybrid design, and **netops-toolkit** stops config drift before it reaches a device.
 
 ---
 
-#### Projects
+**Stack:** AWS (Transit Gateway, Direct Connect / VPN, Network Firewall, Route 53 Resolver, Lambda, EventBridge, DynamoDB) · CDK / CloudFormation · Python · gNMI, SNMPv3, Prometheus, Grafana · Cisco SD-Access, VXLAN, BGP · 🎓 CCNP Core
 
-| Project | What it shows |
-|---|---|
-| [**gnmi-telemetry-lab**](https://github.com/jaredvv/gnmi-telemetry-lab) | Spine-leaf lab (containerlab + SR Linux) with gNMI → gnmic → Prometheus → Grafana/Alertmanager. CI deploys the lab, smoke-tests it end to end, and breaks a link to prove the alerts fire. |
-| [**aws-cdk-hybrid-network**](https://github.com/jaredvv/aws-cdk-hybrid-network) | Hub-and-spoke AWS network in CDK (Python): Transit Gateway route-table segmentation, centralized inspection with Network Firewall, BGP VPN to on-prem, hybrid DNS. Tests prove no route bypasses the firewall. |
-| [**alarm-to-ticket**](https://github.com/jaredvv/alarm-to-ticket) | Serverless pipeline that turns alerts into one ticket per real problem: hold timers absorb blips and flaps, child alerts fold into the upstream failure's ticket (via blast-radius), and maintenance windows have a dry-run preview. A replay of a recorded incident stream goes from 37 tickets to 5. Includes a dead man's switch for when monitoring itself goes quiet. |
-| [**netops-toolkit**](https://github.com/jaredvv/netops-toolkit) | CLI that audits IOS-XE configs for QoS mistakes that degrade voice (EF misclassification, unbounded priority queues, unapplied policies) and for compliance against YAML rules. Built for CI. |
-| [**blast-radius**](https://github.com/jaredvv/blast-radius) | Redundancy-aware failure model: what breaks if X fails, which failures explain an alert storm, single points of failure, N-2 pairs, and a fail-closed snapshot guard. Property-based tests plus a mutation check in CI. |
-
-They fit together: the **lab** generates telemetry and alerts, **blast-radius** works out which failures explain them, **alarm-to-ticket** uses that to turn alerts into owned work, the **CDK network** is the cloud side of a hybrid design, and **netops-toolkit** stops config drift before it ships.
-
----
+Before engineering I ran my own business (a ballroom dance studio) for more than ten years, which is why I care about systems that are dependable, easy to understand, and easy to hand off.
 
 [LinkedIn](https://www.linkedin.com/in/jared-vigneault) · Massachusetts, USA
