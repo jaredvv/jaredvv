@@ -6,10 +6,10 @@
 
 | Outcome | How | Project |
 |---|---|---|
-| **37 tickets → 5** on a replayed incident stream (86% fewer) | Hold timers absorb blips and flaps, alerts downstream of a failure fold into its ticket, maintenance windows suppress planned work and preview what they'll cover | [alarm-to-ticket](https://github.com/jaredvv/alarm-to-ticket) |
+| **37 tickets → 5** on a replayed synthetic incident stream (86% fewer) | Hold timers absorb blips and flaps, alerts downstream of a failure fold into its ticket, maintenance windows suppress planned work and preview what they'll cover | [alarm-to-ticket](https://github.com/jaredvv/alarm-to-ticket) |
 | **7 alerts → 2 root causes** in one command | A failure model that understands redundancy: a dual-homed switch isn't down just because one uplink is | [blast-radius](https://github.com/jaredvv/blast-radius) |
 | **No path between VPCs or to on-prem skips the firewall**, proven by tests, not by a diagram | Transit Gateway route-table segmentation with centralized Network Firewall inspection, in CDK | [aws-cdk-hybrid-network](https://github.com/jaredvv/aws-cdk-hybrid-network) |
-| **Alerts proven to fire**: CI builds the network, breaks a link, and checks the alert arrives | gNMI streaming telemetry → gnmic → Prometheus → Grafana / Alertmanager on a containerlab spine-leaf | [gnmi-telemetry-lab](https://github.com/jaredvv/gnmi-telemetry-lab) |
+| **Alerts proven to fire**: CI builds the network, breaks a link, and checks the alerts reach Alertmanager | gNMI streaming telemetry → gnmic → Prometheus → Grafana / Alertmanager on a containerlab spine-leaf | [gnmi-telemetry-lab](https://github.com/jaredvv/gnmi-telemetry-lab) |
 | **QoS mistakes that degrade voice caught before they ship**: 9 checks, CI-ready exit codes | Offline audit of IOS-XE configs, plus declarative compliance rules in YAML | [netops-toolkit](https://github.com/jaredvv/netops-toolkit) |
 
 The numbers come from lab topologies and synthetic alert streams in each repo, and each one can be reproduced with a single command. The alarm-to-ticket replay, the firewall routing guarantee, and the lab's alert check run in CI on every push.
@@ -17,7 +17,7 @@ The numbers come from lab topologies and synthetic alert streams in each repo, a
 #### How I make sure it works
 
 - **Tests prove the design, not the resource count.** The firewall test checks routing, not just that a firewall exists.
-- **Mutation testing.** In two of the repos, a script plants deliberate bugs one at a time and fails CI if the tests miss any. 18/18 are caught in alarm-to-ticket, 16/16 in blast-radius.
+- **Mutation testing.** In two of the repos, a script plants deliberate bugs one at a time and fails CI if the tests miss any. 32/32 are caught in alarm-to-ticket, 17/17 in blast-radius.
 - **Replay before rollout.** Changes to alert handling are replayed against a recorded alert stream and compared with the old behaviour.
 - **Fail closed.** Topology snapshots that drop too many nodes are rejected, not trusted.
 
