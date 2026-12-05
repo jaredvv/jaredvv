@@ -1,6 +1,8 @@
 ### Hi, I'm Jared 👋
 
-**Network Development Engineer.** I build automation that makes networks quieter to operate and harder to break: fewer, better tickets; failures traced to their root cause; designs whose guarantees are tested on every commit, not just written down.
+**Network Development Engineer** · 5+ years in infrastructure, the last 3+ building network automation for multi-site production networks · [LinkedIn](https://www.linkedin.com/in/jared-vigneault)
+
+I build automation that makes networks quieter to operate and harder to break: fewer, better tickets; failures traced to their root cause; designs whose guarantees are tested on every commit, not just written down.
 
 #### What the code here does
 
@@ -25,7 +27,9 @@ They connect: the **lab** produces telemetry and alerts, **blast-radius** works 
 
 ---
 
-**Stack:** AWS (Transit Gateway, Direct Connect / VPN, Network Firewall, Route 53 Resolver, Lambda, EventBridge, DynamoDB) · CDK / CloudFormation · Python · gNMI, SNMPv3, Prometheus, Grafana · Cisco SD-Access, VXLAN, BGP · 🎓 CCNP Core
+**Shown in these repos:** AWS (Transit Gateway, Site-to-Site VPN, Network Firewall, Route 53 Resolver, Lambda, EventBridge, DynamoDB) · CDK / CloudFormation · Python · gNMI, Prometheus, Grafana, Alertmanager · BGP · Cisco IOS-XE QoS
+
+**Also from work (not public):** Direct Connect · Cisco SD-Access / VXLAN fabric, Catalyst Center, ISE · SNMPv3 · Palo Alto · 🎓 CCNP Core
 
 Before engineering I ran my own business (a ballroom dance studio) for more than ten years, which is why I care about systems that are dependable, easy to understand, and easy to hand off.
 
