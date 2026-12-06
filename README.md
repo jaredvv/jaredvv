@@ -19,7 +19,7 @@ The numbers come from lab topologies and synthetic alert streams in each repo, a
 #### How I make sure it works
 
 - **Tests prove the design, not the resource count.** The firewall test checks routing, not just that a firewall exists.
-- **Mutation testing.** In two of the repos, a script plants deliberate bugs one at a time and fails CI if the tests miss any. 32/32 are caught in alarm-to-ticket, 17/17 in blast-radius. Full mutmut runs back that up: blast-radius 350/350, alarm-to-ticket 80% with a ratcheting floor.
+- **Mutation testing.** In two of the repos, a script plants deliberate bugs one at a time and fails CI if the tests miss any. 32/32 are caught in alarm-to-ticket, 17/17 in blast-radius. Full mutmut runs back that up: every generated mutant is caught in both (about 350 in blast-radius, 2,300 in alarm-to-ticket).
 - **Replay before rollout.** Changes to alert handling are replayed against a recorded alert stream and compared with the old behaviour.
 - **Fail closed.** Topology snapshots that drop too many nodes are rejected, not trusted.
 
